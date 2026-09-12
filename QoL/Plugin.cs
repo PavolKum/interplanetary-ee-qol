@@ -81,10 +81,9 @@ namespace InterplanetaryQoL
             AutoPickEmptySlot = Config.Bind("Buildings", "AutoPickEmptySlot", true,
                 "In the upgrade popup, clicking an upgrade while the selected slot is already occupied installs it into the first empty slot instead of showing 'slot already used'.");
 
-            LocalizationOverrides = Config.Bind("Localization", "Overrides",
-                "ui_technology_name_tec_QuantumComputing=AGI",
-                "Semicolon-separated key=value pairs that replace localized strings. Keys are the game's localization IDs.");
-            LogLocalizationKeysContaining = Config.Bind("Localization", "LogKeysContaining", "QuantumComputing",
+            LocalizationOverrides = Config.Bind("Localization", "Overrides", "",
+                "Semicolon-separated key=value pairs that replace localized strings. Keys are the game's localization IDs. Example: ui_technology_name_tec_QuantumComputing=AGI");
+            LogLocalizationKeysContaining = Config.Bind("Localization", "LogKeysContaining", "",
                 "On first use, log every localization key (and value) containing this text, to discover keys to override. Empty = off.");
 
             ParseOverrides(LocalizationOverrides.Value);

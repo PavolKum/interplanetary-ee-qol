@@ -18,15 +18,12 @@ $dll = Join-Path $root "QoL\bin\Release\InterplanetaryQoL.dll"
 $stage = Join-Path $root "dist\stage"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force (Join-Path $stage "BepInEx\plugins\InterplanetaryQoL") | Out-Null
-New-Item -ItemType Directory -Force (Join-Path $stage "BepInEx\config") | Out-Null
 
 Copy-Item $dll (Join-Path $stage "BepInEx\plugins\InterplanetaryQoL\")
 Copy-Item (Join-Path $root "README.md") $stage
 Copy-Item (Join-Path $root "LICENSE") $stage
 
-# Default config: the one BepInEx generated in the game folder (defaults match the code), else none (BepInEx creates it on first run).
-$cfg = Join-Path $gameDir "BepInEx\config\pavol.interplanetary.qol.cfg"
-if (Test-Path $cfg) { Copy-Item $cfg (Join-Path $stage "BepInEx\config\") }
+# No config is shipped: BepInEx generates pavol.interplanetary.qol.cfg with the code defaults on first launch.
 
 $zip = Join-Path $root "dist\InterplanetaryQoL-v$version.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }

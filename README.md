@@ -6,14 +6,14 @@ Quality-of-life mod for **Interplanetary: Enhanced Edition** (Steam). Fixes the 
 - **Enter ends the turn.** Same as clicking End Turn, including the "targeting not finished" warning. In hotseat, Enter also confirms the "next player" dialog.
 - **Arrow keys cycle buildings.** With a building's info window open, **Left / Right** step through your buildings of that type.
 - **One-click upgrades.** Clicking an upgrade while the selected slot is already occupied installs it into the empty slot instead of showing "slot already used".
-- **Text overrides.** Rename anything in the game by localization key. Ships with one: the tech "Quantum Computing" is called "AGI". Clear or change it in the config.
+- **Text overrides.** Rename any in-game text by its localization key from the config, e.g. call a tech whatever you like. Empty by default.
 
 Everything is configurable and can be switched off individually. Nothing in the game folder is modified; saves are untouched.
 
 ## Install
 
 1. Download `BepInEx_win_x64_5.4.23.x.zip` from the [BepInEx releases](https://github.com/BepInEx/BepInEx/releases) (5.x, **x64**) and unpack it into the game folder, the one containing `Interplanetary.exe` (Steam: right-click the game, Manage, Browse local files). You should now see `winhttp.dll` and a `BepInEx` folder next to the exe.
-2. Download `InterplanetaryQoL-vX.Y.Z.zip` from this repo's Releases and unpack it into the same game folder. It adds `BepInEx/plugins/InterplanetaryQoL/InterplanetaryQoL.dll` and a default `BepInEx/config/pavol.interplanetary.qol.cfg`.
+2. Download `InterplanetaryQoL-vX.Y.Z.zip` from this repo's Releases and unpack it into the same game folder. It adds `BepInEx/plugins/InterplanetaryQoL/InterplanetaryQoL.dll`. The config file `BepInEx/config/pavol.interplanetary.qol.cfg` is created on first launch.
 3. Start the game. `BepInEx/LogOutput.log` should contain a line like `Interplanetary EE: Quality of Life 1.0.0 loaded ... Harmony patched methods: 5`.
 
 **Uninstall:** delete `winhttp.dll` from the game folder. The mod and BepInEx stay on disk but do nothing. Delete the `BepInEx` folder too if you want it gone completely.
@@ -31,7 +31,7 @@ Edit `BepInEx/config/pavol.interplanetary.qol.cfg` with any text editor while th
 | `[Hotkeys] EndTurnKey` / `EndTurnKeyAlt` | Return / KeypadEnter | End Turn |
 | `[Buildings] PreviousBuildingKey` / `NextBuildingKey` | LeftArrow / RightArrow | Cycle same-type buildings |
 | `[Buildings] AutoPickEmptySlot` | true | One-click upgrade into the empty slot |
-| `[Localization] Overrides` | `ui_technology_name_tec_QuantumComputing=AGI` | `key=value;key=value` text replacements |
+| `[Localization] Overrides` | empty | `key=value;key=value` text replacements, e.g. `ui_technology_name_tec_QuantumComputing=AGI` |
 
 Key names are Unity `KeyCode` names (`F`, `Tab`, `LeftShift`, `Keypad0`, ...).
 
