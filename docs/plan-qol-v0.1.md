@@ -1,6 +1,6 @@
 # Interplanetary Enhanced Edition - QoL mod, v0.1 design
 
-Date: 2026-09-12. Author: Claude (Fable 5.1) for Pavol. Status: DRAFT, awaiting adversarial review before implementation.
+Date: 2026-09-12. Author: Claude (Fable 5.1) for the mod author. Status: DRAFT, awaiting adversarial review before implementation.
 
 ## 0. Facts established from the game files (read-only survey)
 
@@ -33,12 +33,12 @@ Date: 2026-09-12. Author: Claude (Fable 5.1) for Pavol. Status: DRAFT, awaiting 
 - `public static string GetLocalizedString(string key)` (line 182): mod dictionaries first (only populated by a ruleset), then the official dictionary for the current language, else `string.Empty`.
 - Tech names are looked up as `"ui_technology_name_" + tech.id` (TechtreeOverlay.cs:191, ResourcesOverlay.cs:439, CodexScreen.cs:102). The tech id is **`tec_QuantumComputing`** (from `ModBase.zip` TechTreeData.csv), so the key is **`ui_technology_name_tec_QuantumComputing`**. The description key naming was not found in code yet; the plugin will log every official key containing `QuantumComputing` on first run so the description can be overridden too.
 
-## 1. Requirements (Pavol, 2026-09-12, verbatim intent)
+## 1. Requirements (mod author, 2026-09-12, verbatim intent)
 
 1. "if I don't target or shoot in that round the action phase would be super super fast. Right? So maybe like three seconds and just give me the result And let's continue with the build phase."
 2. "lack of keyboard shortcuts for repeated actions" - primary candidate: End Turn (no hotkey today). Others TBD after asking which actions he repeats.
 3. "rename Tech 'Quantum Computing' to 'AGI'".
-4. "monthly debt" - meaning unclear; nothing in the assembly's strings mentions debt/loan/interest. **Open question for Pavol**, not designed here.
+4. "monthly debt" - meaning unclear; nothing in the assembly's strings mentions debt/loan/interest. **Open question for the author**, not designed here.
 
 ## 2. Design
 
@@ -62,7 +62,7 @@ Implemented in the plugin's `Update()` with `UnityEngine.Input.GetKeyDown`, not 
 - **End Turn**: `EndTurnKey` (default `Return`) and `EndTurnKeyAlt` (default `KeypadEnter`). Additional gate: `GameManager.CurrentManagerStatus == PlayerTurn` (offline) - mirrors `Button_EndTurn`'s own check - and `PlayerManager.CurrentPlayer != null`. Action: `((EndturnOverlay)ScreenManager.GetScreenReference("EndturnOverlay")).Button_EndTurn()`. The overlay's existing warning popups still apply (second press proceeds), which is the same behaviour as clicking.
 - **Hotseat OK**: if the `TurnPhasesOverlay.TurnStartHotseat` object is active, the same key calls `Button_OK()` instead (that dialog runs with input blocked, so this one hotkey bypasses the `ReadInput` gate but only while that dialog is showing).
 - Bonus, zero-risk: **postfix on `EndturnOverlay.userInputMessage`** that completes the dead `Gameplay Endturn` branch: if `GetButtonDown("Gameplay Endturn")` -> `Button_EndTurn()`. Only fires if Rewired actually has a binding; the plugin logs at startup whether the Rewired keyboard map contains that action so we learn the answer.
-- Further shortcuts (build menu, research, next city...) are deferred until Pavol says which repeated actions he means. The `Button_*` inventory of every screen is in `docs/` grep output for when he does.
+- Further shortcuts (build menu, research, next city...) are deferred until the author says which repeated actions are meant. The `Button_*` inventory of every screen is in `docs/` grep output for when he does.
 
 ### 2.3 Localization overrides
 
@@ -87,7 +87,7 @@ Implemented in the plugin's `Update()` with `UnityEngine.Input.GetKeyDown`, not 
 ## 4. Verification plan
 
 1. Launch game with the plugin built empty -> `BepInEx/LogOutput.log` shows `[Info : BepInEx] Loading [Interplanetary QoL 0.1.0]` and Harmony patch count.
-2. Load `Autosave_Local_2026_08_07_19_57_58.sav` (offline, existing), end a turn without targeting -> action phase completes in ~1-2 s, next turn UI appears normal, `timeScale` back to 1 (logged).
+2. Load an existing offline save, end a turn without targeting -> action phase completes in ~1-2 s, next turn UI appears normal, `timeScale` back to 1 (logged).
 3. Fire a weapon, end turn -> normal speed; hold Space -> 8x; release -> 1x; results identical to expectation (hit/miss shown).
 4. Press Enter during build phase -> End Turn (with the warning popup behaviour if targeting unfinished).
 5. Open tech tree -> "AGI" instead of "Quantum Computing"; log shows the discovered description key.
