@@ -18,7 +18,7 @@ namespace InterplanetaryQoL
     {
         public const string GUID = "pavol.interplanetary.qol";
         public const string NAME = "Interplanetary EE: Quality of Life";
-        public const string VERSION = "1.0.0";
+        public const string VERSION = "1.1.0";
 
         internal static ManualLogSource Log;
 
@@ -34,6 +34,14 @@ namespace InterplanetaryQoL
         internal static ConfigEntry<bool> HotkeysEnabled;
         internal static ConfigEntry<KeyCode> EndTurnKey;
         internal static ConfigEntry<KeyCode> EndTurnKeyAlt;
+
+        // --- config: views ---
+        internal static ConfigEntry<bool> ViewKeysEnabled;
+        internal static ConfigEntry<KeyCode> OverviewKey;
+        internal static ConfigEntry<KeyCode> BuildViewKey;
+        internal static ConfigEntry<KeyCode> IntelViewKey;
+        internal static ConfigEntry<KeyCode> TargetingViewKey;
+        internal static ConfigEntry<KeyCode> TechViewKey;
 
         // --- config: buildings ---
         internal static ConfigEntry<bool> BuildingCycleEnabled;
@@ -73,6 +81,13 @@ namespace InterplanetaryQoL
             EndTurnKey = Config.Bind("Hotkeys", "EndTurnKey", KeyCode.Return,
                 "Ends the turn (same as clicking End Turn, including its warnings). Also confirms the hotseat 'next player' dialog.");
             EndTurnKeyAlt = Config.Bind("Hotkeys", "EndTurnKeyAlt", KeyCode.KeypadEnter, "Alternative End Turn key.");
+
+            ViewKeysEnabled = Config.Bind("Views", "Enabled", true, "Number keys switch between the main views.");
+            OverviewKey = Config.Bind("Views", "OverviewKey", KeyCode.Alpha1, "Overview.");
+            BuildViewKey = Config.Bind("Views", "BuildViewKey", KeyCode.Alpha2, "Build view.");
+            IntelViewKey = Config.Bind("Views", "IntelViewKey", KeyCode.Alpha3, "Intelligence view.");
+            TargetingViewKey = Config.Bind("Views", "TargetingViewKey", KeyCode.Alpha4, "Targeting view.");
+            TechViewKey = Config.Bind("Views", "TechViewKey", KeyCode.Alpha5, "Research (tech tree) view.");
 
             BuildingCycleEnabled = Config.Bind("Buildings", "CycleWithKeys", true,
                 "While a building's info popup is open, step to the previous/next building of the same type with keys.");
@@ -129,7 +144,39 @@ namespace InterplanetaryQoL
             UpdateSpeed();
             UpdateHotkeys();
             UpdateBuildingHotkeys();
+            UpdateViewHotkeys();
             LogLocalizationKeysOnce();
+        }
+
+        /// <summary>Number keys call the view bar's own button handlers, exactly like the game's (unbound) Rewired view actions would.</summary>
+        private void UpdateViewHotkeys()
+        {
+            if (!ViewKeysEnabled.Value) return;
+            int view = 0;
+            if (Input.GetKeyDown(OverviewKey.Value)) view = 1;
+            else if (Input.GetKeyDown(BuildViewKey.Value)) view = 2;
+            else if (Input.GetKeyDown(IntelViewKey.Value)) view = 3;
+            else if (Input.GetKeyDown(TargetingViewKey.Value)) view = 4;
+            else if (Input.GetKeyDown(TechViewKey.Value)) view = 5;
+            if (view == 0) return;
+            if (!Game.IsAlive(typeof(InputManager)) || !Game.IsAlive(typeof(ScreenManager)) || !Game.IsAlive(typeof(GameManager))) return;
+            if (InputManager.CurrentInputActionState != "Gameplay") return;
+            if (InputManager.CurrentInputStatus != InputManager.InputManagerStateEnum.ReadInput) return;
+            if (!GameManager.ShouldUserInterfaceBeInterctive) return;
+            if (!ScreenManager.IsScreenOpen("ViewcontrolsOverlay")) return;
+            ViewcontrolsOverlay bar = ScreenManager.GetScreenReference("ViewcontrolsOverlay") as ViewcontrolsOverlay;
+            if (bar == null) return;
+            switch (view)
+            {
+                case 1: bar.Button_Overview(); break;
+                case 2: bar.Button_Buildview(); break;
+                case 3: bar.Button_Intelligenceview(); break;
+                case 4: bar.Button_Targetingview(); break;
+                case 5:
+                    // The tech button is hidden when research is unavailable (all unlocked / spectator); mirror that.
+                    if (bar.TechviewSelected != null && bar.TechviewSelected.transform.parent.gameObject.activeInHierarchy) bar.Button_Techview();
+                    break;
+            }
         }
 
         private void UpdateBuildingHotkeys()
