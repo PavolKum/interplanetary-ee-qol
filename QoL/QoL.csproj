@@ -10,6 +10,8 @@
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Version>1.1.0</Version>
     <DebugType>portable</DebugType>
+    <!-- Keep the local checkout path out of the PDB path embedded in the released DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <!-- Some DLLs in the game's Managed folder reference mscorlib 4.0; without this MSBuild refuses to
          resolve Assembly-CSharp (MSB3258) and the build only "succeeds" while no game type is used. -->
