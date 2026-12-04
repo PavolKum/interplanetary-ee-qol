@@ -8,7 +8,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <DebugType>portable</DebugType>
     <!-- Keep the local checkout path out of the PDB path embedded in the released DLL. -->
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>

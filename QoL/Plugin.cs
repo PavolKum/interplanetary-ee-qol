@@ -18,7 +18,7 @@ namespace InterplanetaryQoL
     {
         public const string GUID = "pavol.interplanetary.qol";
         public const string NAME = "Interplanetary EE: Quality of Life";
-        public const string VERSION = "1.2.0";
+        public const string VERSION = "1.2.1";
 
         internal static ManualLogSource Log;
 
@@ -54,6 +54,8 @@ namespace InterplanetaryQoL
         internal static ConfigEntry<bool> MassAimAutoNext;
         internal static ConfigEntry<KeyCode> MassAimPickPlanetKey;
         internal static ConfigEntry<float> MassAimPlanetClickRadius;
+        internal static ConfigEntry<bool> MassAimShowLock;
+        internal static ConfigEntry<float> MassAimHintY;
 
         // --- config: localization ---
         internal static ConfigEntry<string> LocalizationOverrides;
@@ -111,6 +113,11 @@ namespace InterplanetaryQoL
             MassAimPlanetClickRadius = Config.Bind("Targeting", "PlanetClickRadius", 1.5f,
                 "How close to an enemy planet the aim click must be to move the lock to it, in planet radii.");
 
+            MassAimShowLock = Config.Bind("Targeting", "ShowLock", true,
+                "While a lock-on weapon is aimed, ring the planet the next missile locks onto and name it; a dashed ring marks the planet a click would move the lock to.");
+            MassAimHintY = Config.Bind("Targeting", "HintY", 96f,
+                "Distance of the one-line lock hint from the top of the screen, in pixels.");
+
             LocalizationOverrides = Config.Bind("Localization", "Overrides", "",
                 "Semicolon-separated key=value pairs that replace localized strings. Keys are the game's localization IDs. Example: ui_technology_name_tec_QuantumComputing=AGI");
             LogLocalizationKeysContaining = Config.Bind("Localization", "LogKeysContaining", "",
@@ -145,6 +152,11 @@ namespace InterplanetaryQoL
                 string value = pair.Substring(eq + 1).Trim();
                 if (key.Length > 0) Overrides[key] = value;
             }
+        }
+
+        private void OnGUI()
+        {
+            MassAimOverlay.Draw();
         }
 
         private void Update()

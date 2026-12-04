@@ -140,7 +140,7 @@ namespace InterplanetaryQoL
         }
 
         /// <summary>The enemy planet whose disc contains the cursor on the game plane, or null. Same plane raycast as the game's aim line.</summary>
-        private static CelestialBody PlanetUnderCursor(List<CelestialBody> enemies)
+        internal static CelestialBody PlanetUnderCursor(List<CelestialBody> enemies)
         {
             if (enemies == null || Camera.main == null) return null;
             Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
