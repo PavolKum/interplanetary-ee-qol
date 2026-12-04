@@ -18,7 +18,7 @@ namespace InterplanetaryQoL
     {
         public const string GUID = "pavol.interplanetary.qol";
         public const string NAME = "Interplanetary EE: Quality of Life";
-        public const string VERSION = "1.1.0";
+        public const string VERSION = "1.2.0";
 
         internal static ManualLogSource Log;
 
@@ -48,6 +48,12 @@ namespace InterplanetaryQoL
         internal static ConfigEntry<KeyCode> PreviousBuildingKey;
         internal static ConfigEntry<KeyCode> NextBuildingKey;
         internal static ConfigEntry<bool> AutoPickEmptySlot;
+
+        // Mass aim
+        internal static ConfigEntry<bool> MassAimEnabled;
+        internal static ConfigEntry<bool> MassAimAutoNext;
+        internal static ConfigEntry<KeyCode> MassAimPickPlanetKey;
+        internal static ConfigEntry<float> MassAimPlanetClickRadius;
 
         // --- config: localization ---
         internal static ConfigEntry<string> LocalizationOverrides;
@@ -96,6 +102,15 @@ namespace InterplanetaryQoL
             AutoPickEmptySlot = Config.Bind("Buildings", "AutoPickEmptySlot", true,
                 "In the upgrade popup, clicking an upgrade while the selected slot is already occupied installs it into the first empty slot instead of showing 'slot already used'.");
 
+            MassAimEnabled = Config.Bind("Targeting", "MassAim", true,
+                "Missiles, MIRVs and Nuclear Missiles remember the planet they were last locked onto: the aim click finishes the weapon at once. Click with the cursor on another enemy planet to move the lock there.");
+            MassAimAutoNext = Config.Bind("Targeting", "MassAimNextWeapon", true,
+                "After a lock-on weapon is aimed, start aiming the next ready weapon of the same type. Esc or right-click stops.");
+            MassAimPickPlanetKey = Config.Bind("Targeting", "PickPlanetKey", KeyCode.LeftAlt,
+                "Hold while clicking to get the game's own two-click flow (aim, then pick the planet) for this weapon.");
+            MassAimPlanetClickRadius = Config.Bind("Targeting", "PlanetClickRadius", 1.5f,
+                "How close to an enemy planet the aim click must be to move the lock to it, in planet radii.");
+
             LocalizationOverrides = Config.Bind("Localization", "Overrides", "",
                 "Semicolon-separated key=value pairs that replace localized strings. Keys are the game's localization IDs. Example: ui_technology_name_tec_QuantumComputing=AGI");
             LogLocalizationKeysContaining = Config.Bind("Localization", "LogKeysContaining", "",
@@ -134,6 +149,7 @@ namespace InterplanetaryQoL
 
         private void Update()
         {
+            MassAim.Tick();
             if (Input.GetKeyDown(PanicKey.Value))
             {
                 Log.LogWarning("Panic key: " + SpeedController.Describe() + ", game status=" + Game.StatusOrNone()
